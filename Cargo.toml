@@ -1,0 +1,21 @@
+[package]
+name = "epigenrs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1.0.89"
+clap = { version = "4.5.20", features = ["derive"] }
+colored = "3.0.0"
+itertools = "0.14.0"
+tracing = "0.1.41"
+tracing-subscriber = "0.3.19"
+polars = { version = "0.44.2", features = ["lazy", "performant", "csv", "rank", "cutqcut", "is_in"] }
+
+[profile.final]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
